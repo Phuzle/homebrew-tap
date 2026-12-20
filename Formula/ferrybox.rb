@@ -5,13 +5,13 @@
 class Ferrybox < Formula
   desc "Keys, SSH hosts and backups on your own machine"
   homepage "https://github.com/Phuzle/ferrybox"
-  version "0.1.2"
+  version "0.2.0"
   license "AGPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/Phuzle/ferrybox/releases/download/v0.1.2/ferrybox_0.1.2_darwin_amd64.tar.gz"
-      sha256 "92d634ee40106dfee5354a945830fabeb1daf57a71ab56926e0bbe28284bcdeb"
+      url "https://github.com/Phuzle/ferrybox/releases/download/v0.2.0/ferrybox_0.2.0_darwin_amd64.tar.gz"
+      sha256 "50ac8b9480089e588a5a6d8968fbe88eb12f13de8a923dcd2126e76b405d417a"
 
       define_method(:install) do
         bin.install "ferrybox"
@@ -24,8 +24,8 @@ class Ferrybox < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/Phuzle/ferrybox/releases/download/v0.1.2/ferrybox_0.1.2_darwin_arm64.tar.gz"
-      sha256 "c4cc5bcb983f2abbfe9edb3b931c50a31368056cf20726824feb066ea8595588"
+      url "https://github.com/Phuzle/ferrybox/releases/download/v0.2.0/ferrybox_0.2.0_darwin_arm64.tar.gz"
+      sha256 "052868d16a3dc3cb4a6192714318e5bcea79a9226629375859ee234cf0d152d6"
 
       define_method(:install) do
         bin.install "ferrybox"
@@ -41,8 +41,8 @@ class Ferrybox < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Phuzle/ferrybox/releases/download/v0.1.2/ferrybox_0.1.2_linux_amd64.tar.gz"
-      sha256 "dae5e769c10823c7f494e9f406f8334d5e8b2a5df3f77950a2169330ee8876df"
+      url "https://github.com/Phuzle/ferrybox/releases/download/v0.2.0/ferrybox_0.2.0_linux_amd64.tar.gz"
+      sha256 "24c1f026defa5e0a31372b35d509a626c8eeb492034079139cd1e5b0fec22f7c"
       define_method(:install) do
         bin.install "ferrybox"
         bin.install_symlink "ferrybox" => "fbx"
@@ -54,8 +54,8 @@ class Ferrybox < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Phuzle/ferrybox/releases/download/v0.1.2/ferrybox_0.1.2_linux_arm64.tar.gz"
-      sha256 "bf57e950bb984a18a6f19441c84b1e6f6790e5b4f7df152af278e66828660c78"
+      url "https://github.com/Phuzle/ferrybox/releases/download/v0.2.0/ferrybox_0.2.0_linux_arm64.tar.gz"
+      sha256 "4fa86669e1c6b7bc2286b596dcdbd4c3d074a73786c1e92c60b932a4719563b7"
       define_method(:install) do
         bin.install "ferrybox"
         bin.install_symlink "ferrybox" => "fbx"
@@ -77,6 +77,9 @@ class Ferrybox < Formula
       The dashboard is at http://127.0.0.1:7319.
       Use `ferrybox setup`, not `brew services`: ferrybox installs its own
       service (launchd or systemd), and `brew services` would run a second copy.
+      Upgrades: `brew upgrade ferrybox` is enough. The daemon restarts itself into
+      the new version once it is idle; `ferrybox setup` is only needed for the
+      first install, or if ferrybox asks for it.
       Release binaries are signed ad hoc (no Apple Developer ID yet), so macOS may
       ask again to allow access to ferrybox's Keychain items after an upgrade.
     EOS
