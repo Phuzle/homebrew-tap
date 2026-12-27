@@ -6,7 +6,7 @@ cask "macrec" do
   url "https://github.com/Phuzle/MacRec/releases/download/v#{version}/MacRec-#{version}.zip"
   name "MacRec"
   desc "Screen recorder with separate mic and system audio tracks and auto-zoom"
-  homepage "https://github.com/Phuzle/MacRec"
+  homepage "https://docs.phuzle.com/macrec"
 
   depends_on formula: "ffmpeg"
   depends_on macos: :sequoia
