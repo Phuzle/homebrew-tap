@@ -1,7 +1,7 @@
 # Written by Phuzle/MacRec scripts/release.sh. Don't edit by hand.
 cask "macrec" do
-  version "0.1.0"
-  sha256 "a23d75435c00252296367139110f9a1cdfb152b2cd4ef7ea78d05346b5caf1c3"
+  version "0.2.0"
+  sha256 "24ff2f81989d5cff42d1d70937083e6c9d51ff74ed90e9eeb359e0334df2dd60"
 
   url "https://github.com/Phuzle/MacRec/releases/download/v#{version}/MacRec-#{version}.zip"
   name "MacRec"
@@ -21,8 +21,14 @@ cask "macrec" do
 
   uninstall quit: "dev.phuzle.MacRec"
 
-  zap trash: [
-    "~/Library/Application Support/MacRec",
-    "~/Library/Preferences/dev.phuzle.MacRec.plist",
-  ]
+  # The S3 secret and the Google Drive sign-in are one login Keychain item. Not there is fine.
+  zap script: {
+        executable:   "/usr/bin/security",
+        args:         ["delete-generic-password", "-s", "dev.phuzle.MacRec", "-a", "secrets"],
+        must_succeed: false,
+      },
+      trash:  [
+        "~/Library/Application Support/MacRec",
+        "~/Library/Preferences/dev.phuzle.MacRec.plist",
+      ]
 end
