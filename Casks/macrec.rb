@@ -1,7 +1,7 @@
 # Written by Phuzle/MacRec scripts/release.sh. Don't edit by hand.
 cask "macrec" do
-  version "0.2.0"
-  sha256 "24ff2f81989d5cff42d1d70937083e6c9d51ff74ed90e9eeb359e0334df2dd60"
+  version "0.3.0"
+  sha256 "d5085d742882d30398bc8f8fa44620a583233b8563d66fabf4914e38c1206bc0"
 
   url "https://github.com/Phuzle/MacRec/releases/download/v#{version}/MacRec-#{version}.zip"
   name "MacRec"
