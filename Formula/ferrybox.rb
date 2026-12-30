@@ -5,13 +5,13 @@
 class Ferrybox < Formula
   desc "Keys, SSH hosts and backups on your own machine"
   homepage "https://github.com/Phuzle/ferrybox"
-  version "0.7.0"
+  version "0.7.1"
   license "AGPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/Phuzle/ferrybox/releases/download/v0.7.0/ferrybox_0.7.0_darwin_amd64.tar.gz"
-      sha256 "08aff539e800b2c22baafdbe7f4eadc05a49587aac014af5485762de6e290c95"
+      url "https://github.com/Phuzle/ferrybox/releases/download/v0.7.1/ferrybox_0.7.1_darwin_amd64.tar.gz"
+      sha256 "f2fa5c5655c74f5193f19484de83fc918730f37940b22892c0f99f0418b4b9df"
 
       define_method(:install) do
         bin.install "ferrybox"
@@ -24,8 +24,8 @@ class Ferrybox < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/Phuzle/ferrybox/releases/download/v0.7.0/ferrybox_0.7.0_darwin_arm64.tar.gz"
-      sha256 "3305dd42350e3549ca4e2c6fcd612ab0556619af17bb27f2d8ba28d554147de4"
+      url "https://github.com/Phuzle/ferrybox/releases/download/v0.7.1/ferrybox_0.7.1_darwin_arm64.tar.gz"
+      sha256 "e2ce001b718edab0a10aedfe8956e95709f02f0858b27df4792559d72b02099d"
 
       define_method(:install) do
         bin.install "ferrybox"
@@ -41,8 +41,8 @@ class Ferrybox < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Phuzle/ferrybox/releases/download/v0.7.0/ferrybox_0.7.0_linux_amd64.tar.gz"
-      sha256 "facfc082e727fa7b32392dc4915aadf9ebc972b7334ceffc5c02b218f45fb916"
+      url "https://github.com/Phuzle/ferrybox/releases/download/v0.7.1/ferrybox_0.7.1_linux_amd64.tar.gz"
+      sha256 "988e9aef26549064ab9b837b65b2cbde29df1d3517cd532a7eff7f031f028254"
       define_method(:install) do
         bin.install "ferrybox"
         bin.install_symlink "ferrybox" => "fbx"
@@ -54,8 +54,8 @@ class Ferrybox < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Phuzle/ferrybox/releases/download/v0.7.0/ferrybox_0.7.0_linux_arm64.tar.gz"
-      sha256 "b48793bb2290e484776f7023b46c20337204b93ccf304f878582389c2843cd18"
+      url "https://github.com/Phuzle/ferrybox/releases/download/v0.7.1/ferrybox_0.7.1_linux_arm64.tar.gz"
+      sha256 "afd46e352663e7d3d93ee1760d5b928448a55b3fbc96b6891d1f658889ed8ec8"
       define_method(:install) do
         bin.install "ferrybox"
         bin.install_symlink "ferrybox" => "fbx"
